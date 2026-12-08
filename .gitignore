@@ -1,0 +1,5 @@
+# Working files — not part of the website
+plans/
+_tools/
+.claude/
+.DS_Store
