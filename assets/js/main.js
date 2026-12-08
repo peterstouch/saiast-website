@@ -44,6 +44,26 @@
     document.querySelectorAll(".links > li.open").forEach(function (o) { o.classList.remove("open"); });
   });
 
+  /* Lazy images: show at once if cached, otherwise fade in when loaded */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+    var done = function () { img.classList.add("is-loaded"); };
+    if (img.complete && img.naturalWidth) done();
+    else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); }
+  });
+
+  /* Browsers without speculation rules: fetch a page as soon as its link is hovered or touched */
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules"))) {
+    var seen = {};
+    var warm = function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.target === "_blank" || a.origin !== location.origin || a.href === location.href || seen[a.href]) return;
+      seen[a.href] = 1;
+      var l = document.createElement("link"); l.rel = "prefetch"; l.href = a.href; document.head.appendChild(l);
+    };
+    document.addEventListener("mouseover", warm, { passive: true });
+    document.addEventListener("touchstart", warm, { passive: true });
+  }
+
   /* Fees search + filter */
   var table = document.querySelector("table.fees");
   if (table) {

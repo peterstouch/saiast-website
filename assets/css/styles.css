@@ -528,3 +528,17 @@ table.fees td.cost { font-weight: 500; white-space: nowrap; }
   .foot ul { gap: 0; }
   .foot ul a, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Page loading: browser cross-fade between pages; the nav stays put */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-out); }
+
+/* Lazy images: sand placeholder, photo fades in once it has arrived */
+.collage figure, .feat .ph, .closing .pic, .b-photo, .who img, .film { background-color: var(--sand); }
+.js img[loading="lazy"]:not(.logo) { opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.js img[loading="lazy"].is-loaded { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
